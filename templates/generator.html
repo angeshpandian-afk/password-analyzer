@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Generator · PassGuard{% endblock %}
+{% block content %}
+<h1 class="h3">Random Password Generator</h1>
+<p class="text-muted">Uses Python's <code>secrets</code> module, a cryptographically secure random source.</p>
+<div class="row g-4">
+  <div class="col-md-5"><form id="genForm" class="card shadow-sm card-body">
+    <label class="form-label fw-semibold" for="mode">Style</label>
+    <select id="mode" class="form-select mb-3">
+      <option value="random">Random characters</option><option value="passphrase">Passphrase (random words)</option>
+    </select>
+    <div id="randomOpts">
+      <label for="length" class="form-label">Length: <b id="lengthVal">18</b></label>
+      <input type="range" class="form-range" id="length" min="12" max="64" value="18">
+      {% for id, label in [('lower','Lowercase a-z'),('upper','Uppercase A-Z'),('digits','Numbers 0-9'),('symbols','Symbols'),('avoid_ambiguous','Avoid look-alikes (I l 1 O 0 |)')] %}
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="{{ id }}" checked><label class="form-check-label" for="{{ id }}">{{ label }}</label></div>
+      {% endfor %}
+    </div>
+    <div id="phraseOpts" class="d-none">
+      <label for="words" class="form-label">Words: <b id="wordsVal">6</b></label>
+      <input type="range" class="form-range" id="words" min="4" max="10" value="6">
+      <label for="separator" class="form-label">Separator</label>
+      <select id="separator" class="form-select mb-2"><option value="-">Hyphen -</option><option value=".">Dot .</option><option value="_">Underscore _</option><option value=" ">Space</option></select>
+      {% for id, label in [('capitalize','Capitalize words'),('number','Add a number')] %}
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="{{ id }}" checked><label class="form-check-label" for="{{ id }}">{{ label }}</label></div>
+      {% endfor %}
+    </div>
+    <button class="btn btn-primary mt-3">Generate 5 passwords</button>
+    <div id="genError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+  </form></div>
+  <div class="col-md-7"><div class="card shadow-sm card-body">
+    <div id="results"></div>
+    <small class="text-muted">"Bits" measures how unpredictable the generation method is; higher is stronger. Save your choice in a password manager.</small>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/generator.js') }}"></script>{% endblock %}

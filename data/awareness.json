@@ -1,0 +1,19 @@
+{
+ "tips": [
+  {"title": "Make it long", "text": "Length matters most. Aim for 15 or more characters; a passphrase of random words works well."},
+  {"title": "One password per account", "text": "If one site is breached, attackers try the same password on your other accounts (credential stuffing)."},
+  {"title": "Use a password manager", "text": "It creates and remembers unique passwords, so you only need to remember one strong master passphrase."},
+  {"title": "Turn on MFA", "text": "A second factor protects you even if your password leaks. Passkeys and security keys resist phishing; authenticator apps are generally safer than SMS."},
+  {"title": "Spot phishing", "text": "Check the sender and the real web address. Be wary of urgency, threats and unexpected attachments."},
+  {"title": "Never share secrets", "text": "Genuine support staff do not need your password or one-time code."},
+  {"title": "Change after a breach", "text": "Change a password promptly if it may be exposed. NIST advises services against forcing changes on a fixed schedule."},
+  {"title": "Update and lock devices", "text": "Install security updates, lock your screen, and avoid saving passwords on shared computers."}
+ ],
+ "quiz": [
+  {"q": "Which password is the best choice?", "options": ["P@ssw0rd123", "Rahul@2001", "Six unrelated words picked at random"], "answer": 2, "why": "Random words give length and unpredictability. The others follow patterns attackers try early."},
+  {"q": "An email says your account closes in one hour unless you sign in through its link. What should you do?", "options": ["Click quickly and sign in", "Open the official site yourself and check", "Reply with your password"], "answer": 1, "why": "Urgency is a classic phishing sign. Go to the site using an address you already trust."},
+  {"q": "Why should you not reuse passwords?", "options": ["One leak can unlock many accounts", "Websites run slower", "Reused passwords expire"], "answer": 0, "why": "Attackers replay leaked credentials on other services."},
+  {"q": "A caller from 'IT support' asks for your one-time code. What do you do?", "options": ["Share it", "Share half of it", "Refuse and report the call"], "answer": 2, "why": "A one-time code is a secret. Report the attempt through an official channel."},
+  {"q": "What does MFA add?", "options": ["A longer username", "A second proof of identity", "Faster login"], "answer": 1, "why": "An attacker then needs more than the password."}
+ ]
+}

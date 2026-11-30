@@ -1,0 +1,16 @@
+flowchart TD
+  A([1. User opens app]) --> B[2. Enter password and optional personal details]
+  B --> C[3. POST to local Flask server]
+  C --> D{4. Valid input?}
+  D -- No --> E[Show error message] --> B
+  D -- Yes --> F[5. Character analysis]
+  F --> G[6. Common password check]
+  G --> H[7. Pattern and personal info detection]
+  H --> I[8. Entropy estimate, score and caps]
+  I --> J[9. Checklists, warnings, tips, crack time]
+  J --> K[10. Show results dashboard]
+  K --> L{Next action}
+  L --> M[Use a random suggestion or the Generator]
+  L --> N[Download PDF or TXT report]
+  L --> O[Read awareness tips and take quiz]
+  L --> B

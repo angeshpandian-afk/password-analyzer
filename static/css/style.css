@@ -1,0 +1,36 @@
+body { background: #f3f6fb; }
+.app-nav { background: linear-gradient(90deg, #0b1f3a, #164e87); }
+.card { border: 0; border-radius: .75rem; }
+.stat { padding: .75rem; }
+.stat b { font-size: 1.5rem; }
+.stat span { font-size: .8rem; color: #667; }
+.meter { width: 100%; height: 100%; appearance: none; border: 0; background: #e5e9f0; }
+.meter::-webkit-progress-bar { background: #e5e9f0; }
+.meter::-webkit-progress-value { background: var(--bar, #adb5bd); transition: width .3s; }
+.meter::-moz-progress-bar { background: var(--bar, #adb5bd); }
+.meter[data-level="danger"] { --bar: #c71c22; }
+.meter[data-level="warning"] { --bar: #e0a100; }
+.meter[data-level="info"] { --bar: #1877b8; }
+.meter[data-level="success"] { --bar: #2f8f1f; }
+.pw { font-family: ui-monospace, Consolas, monospace; word-break: break-all; white-space: pre-wrap; }
+.meter-box { height: 14px; }
+
+/* ---------- Dark mode ---------- */
+[data-bs-theme="dark"] { color-scheme: dark; }
+[data-bs-theme="dark"] body { background: #0f1520; color: #dbe2ec; }
+[data-bs-theme="dark"] .app-nav { background: linear-gradient(90deg, #070d18, #102f52); }
+[data-bs-theme="dark"] .card { background-color: #1a2332; }
+[data-bs-theme="dark"] :is(h1, h2, legend) { color: #6cc4f5; }
+[data-bs-theme="dark"] .list-group { --bs-list-group-bg: #1a2332; --bs-list-group-color: #dbe2ec; --bs-list-group-border-color: #34415a; }
+[data-bs-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-color: #dbe2ec; --bs-table-border-color: #34415a; }
+[data-bs-theme="dark"] :is(.form-control, .form-select) { background-color: #101826; color: #eef2f7; border-color: #43516c; }
+[data-bs-theme="dark"] .form-control::placeholder { color: #8c99ad; }
+[data-bs-theme="dark"] .form-check-input:not(:checked) { background-color: #101826; border-color: #7785a0; }
+[data-bs-theme="dark"] .btn-outline-secondary { color: #dbe2ec; border-color: #7785a0; }
+[data-bs-theme="dark"] .stat span, [data-bs-theme="dark"] :is(.text-muted, footer) { color: #9facc0 !important; }
+[data-bs-theme="dark"] .meter { background: #2b374c; }
+[data-bs-theme="dark"] .meter::-webkit-progress-bar { background: #2b374c; }
+[data-bs-theme="dark"] .progress { background-color: #2b374c; }
+[data-bs-theme="dark"] .border { border-color: #34415a !important; }
+[data-bs-theme="dark"] .alert-success { background: #153420; color: #b7ebc3; border-color: #2c6b40; }
+[data-bs-theme="dark"] .alert-danger { background: #421b21; color: #ffc4ca; border-color: #8c3542; }

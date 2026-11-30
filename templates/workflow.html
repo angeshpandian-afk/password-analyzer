@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Workflow · PassGuard{% endblock %}
+{% block content %}
+<h1 class="h3">How the application works</h1>
+{% set steps = [
+ ('User input','The browser collects the password and optional personal details.'),
+ ('Secure request','They are sent to the Flask server on your own computer as JSON in a POST request, never in the web address.'),
+ ('Validation','Empty or over-long input is rejected with a clear message.'),
+ ('Character analysis','Length, lowercase, uppercase, numbers, symbols and unique characters are counted.'),
+ ('Common password check','Exact matches and disguises such as P@ssw0rd123 are compared with a local blocklist.'),
+ ('Pattern detection','Words, sequences, repeats, keyboard walks, years and personal details are found.'),
+ ('Scoring','Predictable parts earn few bits. The estimate becomes a 0-100 score, with caps for serious weaknesses.'),
+ ('Advice','Checklists, warnings, crack-time estimates and recommendations are returned.'),
+ ('Suggestions','New passwords are created with a secure random function.'),
+ ('Report','A PDF or TXT report is built in memory, without the password.')] %}
+<ol class="list-group list-group-numbered shadow-sm">
+  {% for title, text in steps %}
+  <li class="list-group-item d-flex gap-2"><div><b>{{ title }}</b><div class="text-muted small">{{ text }}</div></div></li>
+  {% endfor %}
+</ol>
+{% endblock %}
